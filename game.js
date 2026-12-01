@@ -363,7 +363,7 @@
         particleBurst(shard.x, shard.y, '#8ffff0', 14, 105);
         sound('collect');
         showToast(`SIGNAL RECOVERED  +${100 + run.sector * 35}`);
-        if (run.fragments >= 4) nextSector();
+        if (run.fragments >= 4) { nextSector(); return; }
         if (state !== 'playing') return;
       }
     }
