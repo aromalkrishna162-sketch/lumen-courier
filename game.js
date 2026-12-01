@@ -93,7 +93,7 @@
   function setScreen(name) {
     state = name;
     screens.forEach((screen) => {
-      const active = screen.id === `${name}Screen`;
+      const active = screen.id === (name === 'paused' ? 'pauseScreen' : `${name}Screen`);
       screen.classList.toggle('active', active);
       screen.setAttribute('aria-hidden', String(!active));
     });
