@@ -374,7 +374,7 @@
       if (distance < player.radius + hazard.radius - 2) {
         hazards.splice(index, 1);
         run.health--;
-        player.invuln = 1.45;
+        player.invuln = settings.difficulty === 'calm' ? 1.9 : 1.45;
         player.vx = player.x - hazard.x > 0 ? 120 : -120;
         player.vy = -140;
         screenShake = .3;
@@ -412,7 +412,7 @@
     player.invuln = Math.max(0, player.invuln - dt);
     player.dashCooldown = Math.max(0, player.dashCooldown - dt);
 
-    const profiles = { calm: 2.45, standard: 1.85, storm: 1.35 };
+    const profiles = { calm: 3.8, standard: 1.85, storm: 1.35 };
     const profileFactor = profiles[settings.difficulty];
     run.hazardClock -= dt;
     if (run.hazardClock <= 0) {
