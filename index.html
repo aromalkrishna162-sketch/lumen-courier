@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="A neon arcade journey through a collapsing archive. Recover the signal in Lumen Courier.">
+  <title>Lumen Courier — A Signal Run</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="#home" aria-label="Lumen Courier home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>LUMEN</strong><small>COURIER // 07</small></span>
+      </a>
+      <div class="masthead-right">
+        <span class="edition"><span class="live-dot"></span> ARCHIVE RUNNER</span>
+        <button class="icon-button sound-button" id="soundToggle" type="button" aria-label="Mute sound" title="Mute sound">♫</button>
+      </div>
+    </header>
+
+    <section class="game-shell" aria-label="Lumen Courier game">
+      <div class="game-toolbar">
+        <div class="mission-id"><span class="eyebrow">LAST KNOWN SIGNAL</span><strong id="sectorName">THE QUIET ARCHIVE</strong></div>
+        <div class="run-stats" id="runStats" aria-live="polite">
+          <div class="stat"><span class="eyebrow">SECTOR</span><strong id="sectorValue">— / 3</strong></div>
+          <div class="stat"><span class="eyebrow">SIGNAL</span><strong id="shardValue">0 / 4</strong></div>
+          <div class="stat score-stat"><span class="eyebrow">SCORE</span><strong id="scoreValue">00000</strong></div>
+          <div class="stat hull-stat"><span class="eyebrow">HULL</span><strong id="hullValue" aria-label="3 hull remaining">◆◆◆</strong></div>
+        </div>
+        <div class="toolbar-actions" id="toolbarActions">
+          <button class="icon-button" id="restartButton" type="button" aria-label="Restart run" title="Restart run">↻</button>
+          <button class="icon-button pause-button" id="pauseButton" type="button" aria-label="Pause game" title="Pause game">Ⅱ</button>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <canvas id="gameCanvas" aria-label="Game area. Move with WASD or the arrow keys, dash with Space, pause with P or Escape." role="img"></canvas>
+        <div class="stage-vignette" aria-hidden="true"></div>
+
+        <section class="screen active" id="homeScreen" aria-labelledby="gameTitle">
+          <div class="screen-card home-card">
+            <div class="overline"><span class="line"></span> A SHORT SIGNAL RUN <span class="line"></span></div>
+            <div class="title-lockup"><span class="title-orbit" aria-hidden="true"></span><h1 id="gameTitle">LUMEN<br><em>COURIER</em></h1></div>
+            <p class="story">The archive is going dark. Carry its last twelve memories to the beacon before the hush catches up.</p>
+            <div class="best-line">PERSONAL BEST <strong id="bestScore">00000</strong></div>
+            <button class="primary-button" id="startButton" type="button"><span>START THE RUN</span><b aria-hidden="true">↗</b></button>
+            <div class="home-actions"><button class="text-button" id="openSettings" type="button">SETTINGS <span>↗</span></button><span class="home-separator">·</span><span class="keyboard-hint">WASD / ARROWS TO MOVE</span></div>
+          </div>
+          <div class="corner-note">FIELD NOTE 01<br>KEEP THE LIGHT MOVING</div>
+        </section>
+
+        <section class="screen" id="settingsScreen" aria-labelledby="settingsTitle" aria-hidden="true">
+          <div class="screen-card settings-card">
+            <div class="card-heading"><div><span class="eyebrow">TUNE YOUR FLIGHT</span><h2 id="settingsTitle">SETTINGS</h2></div><span class="heading-spark">✳</span></div>
+            <label class="setting-row" for="musicVolume"><span><strong>BACKGROUND MUSIC</strong><small>Soft, synthesized archive tones</small></span><span class="range-wrap"><input id="musicVolume" type="range" min="0" max="100" value="30"><output id="musicOutput">30%</output></span></label>
+            <label class="setting-row" for="effectsVolume"><span><strong>SOUND EFFECTS</strong><small>Signals, dashes and hull hits</small></span><span class="range-wrap"><input id="effectsVolume" type="range" min="0" max="100" value="65"><output id="effectsOutput">65%</output></span></label>
+            <div class="setting-row difficulty-row"><span><strong>FLIGHT PROFILE</strong><small>Changes how often sentries appear</small></span><div class="segmented" role="group" aria-label="Flight profile"><button type="button" data-difficulty="calm">CALM</button><button type="button" data-difficulty="standard" class="selected">STANDARD</button><button type="button" data-difficulty="storm">STORM</button></div></div>
+            <p class="controls-note"><span>⌨</span> MOVE <b>WASD / ARROWS</b><i>·</i> DASH <b>SPACE</b><i>·</i> PAUSE <b>P / ESC</b></p>
+            <button class="primary-button compact-button" id="settingsBack" type="button"><span>BACK</span><b aria-hidden="true">↗</b></button>
+          </div>
+        </section>
+
+        <section class="screen" id="pauseScreen" aria-labelledby="pauseTitle" aria-hidden="true">
+          <div class="screen-card pause-card">
+            <div class="overline"><span class="line"></span> SIGNAL HELD <span class="line"></span></div>
+            <h2 id="pauseTitle">RUN PAUSED</h2>
+            <p class="muted-copy">Take a breath. The archive can wait.</p>
+            <button class="primary-button" id="resumeButton" type="button"><span>RESUME RUN</span><b aria-hidden="true">▶</b></button>
+            <div class="stacked-actions"><button class="outline-button" id="pauseSettings" type="button">SETTINGS</button><button class="text-button" id="pauseRestart" type="button">RESTART RUN <span>↻</span></button><button class="text-button" id="quitButton" type="button">RETURN TO TITLE <span>↗</span></button></div>
+          </div>
+        </section>
+
+        <section class="screen" id="gameOverScreen" aria-labelledby="gameOverTitle" aria-hidden="true">
+          <div class="screen-card result-card">
+            <div class="result-emblem broken-emblem" aria-hidden="true">✳</div><div class="overline"><span class="line"></span> SIGNAL LOST <span class="line"></span></div>
+            <h2 id="gameOverTitle">THE HUSH<br>FOUND YOU.</h2>
+            <p class="muted-copy">The beacon is still waiting. Every run brings the archive a little closer.</p>
+            <div class="result-score"><span>RUN SCORE</span><strong id="finalScore">00000</strong></div>
+            <button class="primary-button" id="retryButton" type="button"><span>TRY AGAIN</span><b aria-hidden="true">↻</b></button>
+            <button class="text-button result-home" id="gameOverHome" type="button">RETURN TO TITLE <span>↗</span></button>
+          </div>
+        </section>
+
+        <section class="screen" id="victoryScreen" aria-labelledby="victoryTitle" aria-hidden="true">
+          <div class="screen-card result-card victory-card">
+            <div class="result-emblem" aria-hidden="true">✳</div><div class="overline"><span class="line"></span> BEACON RESTORED <span class="line"></span></div>
+            <h2 id="victoryTitle">THE LIGHT<br>REACHES HOME.</h2>
+            <p class="muted-copy">Twelve memories return to the sky. Somewhere in them, a familiar voice says: “I knew you’d find me.”</p>
+            <div class="result-score"><span>FINAL SCORE</span><strong id="victoryScore">00000</strong></div>
+            <button class="primary-button" id="playAgainButton" type="button"><span>FLY AGAIN</span><b aria-hidden="true">↻</b></button>
+            <button class="text-button result-home" id="victoryHome" type="button">RETURN TO TITLE <span>↗</span></button>
+          </div>
+        </section>
+
+        <div class="sector-banner" id="sectorBanner" aria-live="polite"><span>ARCHIVE SECTOR</span><strong id="bannerName">GLASS RAIN</strong></div>
+        <div class="toast" id="toast" aria-live="polite"></div>
+
+        <div class="touch-controls" id="touchControls" aria-label="Touch movement controls">
+          <div class="dpad" aria-label="Move">
+            <button type="button" data-control="up" aria-label="Move up">▲</button>
+            <button type="button" data-control="left" aria-label="Move left">◀</button>
+            <button type="button" data-control="down" aria-label="Move down">▼</button>
+            <button type="button" data-control="right" aria-label="Move right">▶</button>
+          </div>
+          <button class="dash-control" id="dashButton" type="button" aria-label="Dash"><span>✦</span><small>DASH</small></button>
+        </div>
+      </div>
+      <div class="game-footer"><span><i class="footer-pip"></i> THREE SECTORS · TWELVE SIGNALS</span><span class="footer-right">A LITTLE LIGHT GOES A LONG WAY</span></div>
+    </section>
+    <p class="sr-only" id="announcer" aria-live="assertive"></p>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
